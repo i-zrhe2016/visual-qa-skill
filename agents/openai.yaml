@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual QA Skill"
+  short_description: "Review UI recordings and report timestamped visual defects"
+  default_prompt: "Use $visual-qa-skill to review the recorded interaction, check the transition and final screen separately, and report timestamped findings."
