@@ -34,6 +34,14 @@ One continuous recording can cover three independent checks for an interval swit
 
 [Example PR and recording plan](examples/pr-acceptance.md) → [Synthetic clip](examples/interval-switch.mp4) → [Review by ID](examples/report.md)
 
+## Verify function performance
+
+Keep the original ID under **Runtime / Performance**. For a plan, specify timing boundaries and recording steps. For an authorized live test, record a microbenchmark calling the real function or an instrumented trace with call boundaries. Show revisions, inputs, warm-up, sample counts, output checks, durations and variation.
+
+> Example AC-07b. Use 2,000 cancelled orders and document OCO grouping. Compare `advanceReplay` on identical candles. Report one 60-bar call separately from 60 single-bar calls.
+
+A comparison can be complete even if the target is slower. Judge a required improvement against its stated criterion. If noise masks the direction, leave the speedup unverified. Function timing, scan counts and visible smoothness require separate evidence.
+
 ## The final screen passes. The transition fails.
 
 > As a chart reader, I want to switch from **1 min** to **5 min** without losing sight of the chart.
