@@ -18,7 +18,7 @@ Give your coding agent a pull request (PR). It turns the user's task into video 
 
 The agent reads the PR description, linked requirements and diff, and records the head SHA. If it cannot access the repository, paste the description and relevant diff.
 
-Risks inferred from the diff need confirmation. Requirements such as request counts are listed separately because video cannot establish them. A PR alone yields a checklist and recording steps without verdicts.
+Risks inferred from the diff need confirmation. Explicit internal requirements keep their IDs. The plan names the Runtime view, fields and change to record. A PR alone yields a checklist and recording steps without verdicts.
 
 **After recording**, attach the clip and identify the build you recorded. Include the checklist if you start a new conversation.
 
@@ -74,6 +74,8 @@ This repository contains instructions and examples. The host agent supplies reco
 - **UNVERIFIED** — Evidence is missing, ambiguous or too sparse to decide.
 - **PASS** — All requested visual checks are supported within the reviewed footage.
 
-The verdict applies to the recorded run. If the agent cannot match the recorded build to the target PR revision, it reports the clip findings and marks that revision UNVERIFIED. Sparse samples can miss a flash. A recording alone cannot confirm database writes, calculation accuracy or the cause of a delay. Keep deterministic tests for those checks.
+The verdict applies to the recorded run. If the agent cannot match the recorded build to the target PR revision, it reports the clip findings and marks that revision UNVERIFIED. Sparse samples can miss a flash. For internal claims, record direct evidence. For example, show two distinct scheduler execution starts with the same signature and the triggering condition between them. Two network requests alone cannot identify two scheduler runs.
+
+Play back a short trial to check that DevTools or existing diagnostics are legible. If only the page is captured, use authorized window capture or a synchronized recording linked by run ID and event. Keep tokens, payloads and private data off screen. Missing evidence leaves the ID UNVERIFIED and prevents an overall PASS.
 
 [MIT License](LICENSE)
