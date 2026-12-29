@@ -1,18 +1,26 @@
 # Visual QA Skill
 
+**Review code changes from the user's perspective.**
+
 [简体中文](README.zh-CN.md) · [Skill instructions](SKILL.md) · [Example report](examples/report.md)
 
-A video-based acceptance testing skill for coding agents. Give your agent a screen recording and a requirement. It reviews the interaction and returns timestamps you can replay to check each finding.
+Give your coding agent a screen recording and the task a user wants to complete. It reviews the visible effects of a code change, explains how they affect that task, and links each finding to a moment you can replay.
+
+1. What is the user trying to do?
+2. What feedback do they see when they act?
+3. Can they finish without losing their place? If something interrupts the task, at which step does it happen?
 
 ## The final screen passes. The transition fails.
 
-Switch a chart from **1 min** to **5 min**. The chart must stay visible throughout the switch.
+> As a chart reader, I want to switch from **1 min** to **5 min** without losing sight of the chart.
 
 | 0.95 s · Before | 1.20 s · During | 1.40 s · After |
 | --- | --- | --- |
 | ![1 min chart](examples/before.png) | ![5 min selected with an empty chart area](examples/during.png) | ![5 min chart](examples/after.png) |
 
-A test waiting for the 5 min chart can pass. A screenshot taken after loading can match its baseline. **The chart still disappears for about 0.4 seconds.** A reviewer can jump to 1.00 s to see the gap and use the same acceptance criterion on the next build.
+At 1.00 s, the **5 min** control lights up. For about **0.4 seconds**, neither chart is visible. The user can see that the selection changed, but has to pause reading until the new chart appears. A test that waits for the 5 min chart can still pass.
+
+**Review finding** — The selected interval is correct. The interruption breaks the requirement to keep the chart visible. On the next build, replay the same switch and check both conditions.
 
 [Watch the 2.5-second synthetic clip](examples/interval-switch.mp4) · [Inspect the timestamped verdict](examples/report.md)
 
@@ -32,7 +40,7 @@ Traditional tests can check transitions too. A targeted automated check is parti
 
 Use an agent that can inspect video frames. Give it [SKILL.md](SKILL.md) as instructions and attach the [sample MP4](examples/interval-switch.mp4). If your agent supports skill folders, place this repository in its skills directory under the name `visual-qa-skill`.
 
-> Review the attached interval switch. The chart must stay visible and end at 5 min. Judge each requirement separately. Show timestamps for any failure.
+> Review this change from the chart reader's perspective. I need to keep reading while switching to 5 min. Check continuity and the final interval separately. For each issue, show when it happened and how it affected the task.
 
 For a live test, provide an authorized test URL, steps and visible acceptance criteria. The agent needs browser control and a recorder such as Playwright. For a before/after review, provide two clips of the same flow with matching data and viewport.
 

@@ -8,15 +8,15 @@ This synthetic example illustrates a report. It does not document a defect in a 
 
 ## Evidence / 验收证据
 
-The chart must stay visible while the interval changes from 1 min to 5 min. The new chart must display the selected interval.
+**User goal** — Switch from 1 min to 5 min while continuing to read the chart. The final interval is correct, but reading is interrupted for about 0.4 s.
 
-从 1 分钟切换到 5 分钟时，图表应持续可见，最终周期应与选项一致。
+**用户目标**：从 1 分钟切到 5 分钟时，仍能继续看图。最终周期正确，但看图过程被打断了约 0.4 秒。
 
-| Time / 时间 | Expected / 预期 | Observed / 实际 | Verdict / 判定 |
-| --- | --- | --- | --- |
-| 0.95 s | 1 min chart visible / 可见 1 分钟图表 | [1 min chart / 1 分钟图表](before.png) | PASS |
-| 1.00–1.35 s | Chart stays visible / 图表持续可见 | [5 min highlighted, chart absent / 5 分钟已高亮，图表区域为空](during.png) | FAIL |
-| 1.40 s | 5 min chart visible / 可见 5 分钟图表 | [5 min chart / 5 分钟图表](after.png) | PASS |
+| Time / 时间 | Action / 操作 | Expected / 预期 | Observed / 实际 | Task impact / 用户影响 | Verdict / 判定 |
+| --- | --- | --- | --- | --- | --- |
+| 0.95 s | Start / 切换前 | 1 min visible / 显示 1 分钟 | [1 min chart / 1 分钟图表](before.png) | Can read the original chart / 可查看原图 | PASS |
+| 1.00–1.35 s | Switch / 切换中 | Chart stays visible / 图表持续可见 | [5 min highlighted, chart absent / 5 分钟高亮，图表为空](during.png) | Neither chart is available to read / 新旧图表均不可见，阅读中断 | FAIL |
+| 1.40 s | Check result / 确认结果 | 5 min visible / 显示 5 分钟 | [5 min chart / 5 分钟图表](after.png) | Can resume reading / 可继续看图 | PASS |
 
 ## Recheck / 复核
 

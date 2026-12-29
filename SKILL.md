@@ -1,15 +1,17 @@
 ---
 name: visual-qa-skill
-description: Review UI recordings or record authorized user flows for video-based acceptance testing. Use for visual QA, flicker, blank frames, layout shifts, visible interaction feedback, and before/after comparisons. 输出带时间戳的视频验收报告，定位白屏、闪烁、跳动和交互异常。
+description: Review the visible effects of code changes from the user's perspective. Inspect UI recordings or record authorized flows for visual QA, task completion, interaction feedback, flicker, layout shifts and before/after comparisons. 从用户视角评估和审查代码改动，用录屏说明问题何时出现、如何影响用户任务。
 ---
 
 # Visual QA Skill
 
 Base every verdict on visible evidence in the recording. Use automation to operate the UI, record it and inspect the footage. Keep the application unchanged. Do not use source code, DOM state, logs, network responses or test exit codes to pass a visual check.
 
-## 1. Define the scenario
+## 1. Start with the user's task
 
-Write down the starting screen, action, expected transition and expected final state. Evaluate the transition and the outcome separately. Use the user's requirements. If expectations are ambiguous, report the observation and identify the missing criterion. Do not invent timing thresholds.
+State the user's goal in one sentence. Turn the supplied requirements into visible checks for the starting screen, action feedback, transition and final state. Ask what the user needs to see or do next at each step. Evaluate continuity and task completion separately.
+
+If a goal or expectation is unclear, identify the missing criterion. Report unexpected friction outside the agreed criteria as an observation for follow-up. Do not invent timing thresholds or assume how a user felt.
 
 ## 2. Obtain continuous footage
 
@@ -26,10 +28,10 @@ Write down the starting screen, action, expected transition and expected final s
 
 ## 4. Report the evidence
 
-Use the user's language. Lead with the verdict and scope. Identify the recording, reviewed time range and sampling limits. Provide a row for each criterion.
+Use the user's language. Lead with the verdict, user goal and what the user could or could not do. Identify the recording, reviewed time range and sampling limits. Provide a row for each criterion. Describe the task impact separately from the visible event. If impact is uncertain, say so. Without comparable before/after evidence, do not claim the change introduced a defect.
 
-| Time range | Action | Expected | Observed | Verdict |
-| --- | --- | --- | --- | --- |
+| Time range | Action | Expected | Observed | Impact on the user’s task | Verdict |
+| --- | --- | --- | --- | --- | --- |
 
 Include a recording reference when available, the shortest steps to reproduce any failure and the minimum footage needed for unresolved checks. Do not publish private recordings.
 
