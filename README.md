@@ -2,13 +2,37 @@
 
 **Review code changes from the user's perspective.**
 
-[简体中文](README.zh-CN.md) · [Skill instructions](SKILL.md) · [Example report](examples/report.md)
+[简体中文](README.zh-CN.md) · [Skill instructions](SKILL.md) · [Acceptance checklist](examples/pr-acceptance.md) · [Example report](examples/report.md)
 
-Give your coding agent a screen recording and the task a user wants to complete. It reviews the visible effects of a code change, explains how they affect that task, and links each finding to a moment you can replay.
+Give your coding agent a pull request (PR). It turns the user's task into video acceptance criteria and recording steps. Once you supply footage, it reviews each criterion by ID, explains the impact on the task and points to a moment you can replay. You can also start with a recording and a user task.
 
 1. What is the user trying to do?
 2. What feedback do they see when they act?
 3. Can they finish without losing their place? If something interrupts the task, at which step does it happen?
+
+## Generate video acceptance criteria from a PR
+
+**Before recording**, replace `PR_URL` with a PR link or `owner/repo#123`.
+
+> Use $visual-qa-skill to generate video acceptance criteria and recording steps for PR_URL. For each check, show its source, the action, visible pass and fail conditions, and what to capture.
+
+The agent reads the PR description, linked requirements and diff, and records the head SHA. If it cannot access the repository, paste the description and relevant diff.
+
+Risks inferred from the diff need confirmation. Requirements such as request counts are listed separately because video cannot establish them. A PR alone yields a checklist and recording steps without verdicts.
+
+**After recording**, attach the clip and identify the build you recorded. Include the checklist if you start a new conversation.
+
+> Review this recording against the original IDs. For each one, report the time range, observed behavior, impact on the task and verdict. Identify any steps I need to record again.
+
+One continuous recording can cover three independent checks for an interval switch.
+
+| ID | Visible pass condition | What to keep in frame |
+| --- | --- | --- |
+| AC-01 | Selecting 5 min highlights that control | Selector before and after selection |
+| AC-02 | A chart stays visible throughout the switch | Uncut transition from the old chart to the new one |
+| AC-03 | The new chart is labeled 5 min | Selected control and settled chart label together |
+
+[Example PR and recording plan](examples/pr-acceptance.md) → [Synthetic clip](examples/interval-switch.mp4) → [Review by ID](examples/report.md)
 
 ## The final screen passes. The transition fails.
 
@@ -20,9 +44,7 @@ Give your coding agent a screen recording and the task a user wants to complete.
 
 At 1.00 s, the **5 min** control lights up. For about **0.4 seconds**, neither chart is visible. The user can see that the selection changed, but has to pause reading until the new chart appears. A test that waits for the 5 min chart can still pass.
 
-**Review finding** — The selected interval is correct. The interruption breaks the requirement to keep the chart visible. On the next build, replay the same switch and check both conditions.
-
-[Watch the 2.5-second synthetic clip](examples/interval-switch.mp4) · [Inspect the timestamped verdict](examples/report.md)
+**AC-01 and AC-03 pass. AC-02 fails.** Record the same switch on the next build and recheck continuity using the original checklist.
 
 ## What video adds to traditional QA
 
@@ -52,6 +74,6 @@ This repository contains instructions and examples. The host agent supplies reco
 - **UNVERIFIED** — Evidence is missing, ambiguous or too sparse to decide.
 - **PASS** — All requested visual checks are supported within the reviewed footage.
 
-The verdict applies to the recorded run. Sparse samples can miss a flash. A recording alone cannot confirm database writes, calculation accuracy or the cause of a delay. Keep deterministic tests for those checks.
+The verdict applies to the recorded run. If the agent cannot match the recorded build to the target PR revision, it reports the clip findings and marks that revision UNVERIFIED. Sparse samples can miss a flash. A recording alone cannot confirm database writes, calculation accuracy or the cause of a delay. Keep deterministic tests for those checks.
 
 [MIT License](LICENSE)

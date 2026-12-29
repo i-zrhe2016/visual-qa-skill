@@ -1,4 +1,4 @@
 interface:
   display_name: "Visual QA Skill"
-  short_description: "Review code changes from the user's perspective using video"
-  default_prompt: "Use $visual-qa-skill to review this change from the user's perspective. Check the transition and final result separately, then explain how each timestamped finding affects the user's task."
+  short_description: "Turn PRs into video checklists and review recorded user flows"
+  default_prompt: "Use $visual-qa-skill to turn this PR or user task into numbered video acceptance criteria and recording steps. If a recording is supplied, review it against the same IDs with timestamps and user impact."
