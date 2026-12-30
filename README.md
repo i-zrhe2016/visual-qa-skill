@@ -1,101 +1,101 @@
-# Visual QA Skill
+# Visual QA Skill · 视频审查与测试
 
-**Review code changes from the user's perspective.**
+**站在用户的角度，评估和审查每一次代码改动。**
 
-[简体中文](README.zh-CN.md) · [Skill instructions](SKILL.md) · [Acceptance checklist](examples/pr-acceptance.md) · [Example report](examples/report.md)
+[使用指令](SKILL.md) · [验收清单](examples/pr-acceptance.md) · [示例报告](examples/report.md)
 
-Give your coding agent a pull request (PR). It turns the user's task into video acceptance criteria and recording steps. Once you supply footage, it reviews each criterion by ID, explains the impact on the task and points to a moment you can replay. You can also start with a recording and a user task.
+把拉取请求（PR）发给 AI 编程助手，它会从用户要完成的任务出发，生成视频验收标准和录制步骤。拿到录屏后，它会按同一组编号逐项审查，标出可回放的时间段，说明改动对用户的影响。已有录屏时，也可以直接提供任务和视频。
 
-1. What is the user trying to do?
-2. What feedback do they see when they act?
-3. Can they finish without losing their place? If something interrupts the task, at which step does it happen?
+1. 用户想完成什么？
+2. 操作后，界面给了什么反馈？
+3. 用户能否连续完成任务？如果中途被打断，发生在哪一步？
 
-## Generate video acceptance criteria from a PR
+## 从 PR 生成视频验收标准
 
-**Before recording**, replace `PR_URL` with a PR link or `owner/repo#123`.
+**录制前**，把下面的 `PR_URL` 换成 PR 链接或 `owner/repo#123`。
 
-> Use $visual-qa-skill to generate video acceptance criteria and recording steps for PR_URL. For each check, show its source, the action, visible pass and fail conditions, and what to capture.
+> 用 $visual-qa-skill 根据 PR_URL 生成视频验收标准和录制步骤。列出每项的需求来源、操作、通过条件、失败表现和必须录到的画面。
 
-The agent reads the PR description, linked requirements and diff, and records the head SHA. If it cannot access the repository, paste the description and relevant diff.
+助手会读取 PR 描述、关联需求和代码差异（Diff），记录当前提交（Head SHA）。如果助手无法读取仓库，可以直接粘贴 PR 描述和相关 Diff。
 
-Risks inferred from the diff need confirmation. Explicit internal requirements keep their IDs. The plan names the Runtime view, fields and change to record. A PR alone yields a checklist and recording steps without verdicts.
+仅凭 Diff 推测的风险会列为「待确认」，明确要求的内部行为保留原编号，标注为运行时（Runtime），并写明需要录到的字段和变化。只有 PR 时，助手只生成清单和录制步骤。
 
-**After recording**, attach the clip and identify the build you recorded. Include the checklist if you start a new conversation.
+**录制后**，附上录屏和对应的构建版本。在新对话里，请一并附上验收清单。
 
-> Review this recording against the original IDs. For each one, report the time range, observed behavior, impact on the task and verdict. Identify any steps I need to record again.
+> 按原验收编号审查这段录屏，逐项给出时间段、实际表现、用户影响和结论。证据不足时，告诉我需要补录哪一步。
 
-One continuous recording can cover three independent checks for an interval switch.
+以切换图表周期为例，一段连续录屏就能覆盖三项独立的验收标准（Acceptance Criteria）。
 
-| ID | Visible pass condition | What to keep in frame |
+| 编号 | 可见的通过条件 | 录制时要保留的画面 |
 | --- | --- | --- |
-| AC-01 | Selecting 5 min highlights that control | Selector before and after selection |
-| AC-02 | A chart stays visible throughout the switch | Uncut transition from the old chart to the new one |
-| AC-03 | The new chart is labeled 5 min | Selected control and settled chart label together |
+| AC-01 | 选择 5 分钟后，该选项高亮 | 选择前后的周期控件 |
+| AC-02 | 切换期间图表始终可见 | 从原图到新图的完整过渡，中间不剪切 |
+| AC-03 | 新图表标注的周期为 5 分钟 | 选中项与稳定后的图表标注同屏 |
 
-[Example PR and recording plan](examples/pr-acceptance.md) → [Synthetic clip](examples/interval-switch.mp4) → [Review by ID](examples/report.md)
+[示例 PR 与录制清单](examples/pr-acceptance.md) → [模拟录屏](examples/interval-switch.mp4) → [按编号审查的报告](examples/report.md)
 
-## Use missing evidence to improve the next recording
+## 让下一次测试少漏一项
 
-> Use $visual-qa-skill to review this clip for project `demo-chart`. Record checks that could not be verified. Use that history to plan a short trial capture next time.
+> 用 $visual-qa-skill 审查这段录屏，项目代号用 `demo-chart`。记录本轮无法验证的内容。下次为同一项目生成清单时，先看历史，告诉我哪些画面要提前试录。
 
-In the [example report](examples/report.md), AC-02 shows a blank chart and fails. AC-04 remains UNVERIFIED because the chart alone cannot show whether two overlapping loads shared a request.
+[示例报告](examples/report.md)里，AC-02 拍到了图表空白，属于产品失败。AC-04 只拍到图表，无法判断两次重叠加载是否共用请求。助手会保留 AC-04 的 UNVERIFIED 结论，记录尝试过什么、缺少什么证据、下一次怎样补录。
 
-1. **Record the gap.** Save what was tried, the missing signal and the smallest next step. Replaying a batch is safe. Repeated blockers rise in priority by distinct review attempts.
-2. **Plan a trial capture.** For the next matching requirement, check that both load starts, matching keys and the entire Network timeline are legible. Planning alone leaves history unchanged.
-3. **Retest and reuse.** Save a demonstrated method and clip interval once the evidence supports a verdict. Even a product FAIL can close an evidence gap. Reuse the method with fresh evidence on future runs. A recurring blocker reopens the gap.
+1. **记录缺口**。同一轮重复提交只记一次。不同轮次遇到同类问题时，按受阻轮数排序，优先给出一条改进建议。
+2. **提前试录**。下次遇到相同要求，先确认两个加载事件、相同的键和完整 Network 时间线能同时看清。仅做规划时只读历史。
+3. **补测并复用**。拿到足以判定的录像后，记录取证方法和时间段。即使产品未通过，取证缺口也能关闭。以后可复用方法，每轮仍需重新取证。缺口再次出现会重新打开。
 
-Use the full repository and Python 3.9+ with standard-library SQLite. Run `python3 scripts/gaps.py demo-chart` from the repository to read the summary. History stays on the host under `~/.local/state/visual-qa/` by default. Set `XDG_STATE_HOME` to a persistent location when needed. Separate hosts do not sync automatically. When storage is unavailable, the agent includes a sanitized handoff in the report. No automatic uploads or changes to shared instructions. See the [record and retest example](references/gaps.md).
+跨轮次记录需要完整仓库和 Python 3.9+（标准库 SQLite）。在仓库目录运行 `python3 scripts/gaps.py demo-chart` 可查看摘要。默认保存在本机 `~/.local/state/visual-qa/`，也可通过 `XDG_STATE_HOME` 指定持久目录。更换临时环境不会自动同步。无法保存时，报告会附上脱敏记录供下次使用。记录不会自动上传或改写公共规则。见[记录和补测示例](references/gaps.md)。
 
-## Verify function performance
+## 函数性能如何验收
 
-Keep the original ID under **Runtime / Performance**. For a plan, specify timing boundaries and recording steps. For an authorized live test, record a microbenchmark calling the real function or an instrumented trace with call boundaries. Show revisions, inputs, warm-up, sample counts, output checks, durations and variation.
+把函数耗时归入**运行时性能（Runtime / Performance）**，沿用原验收编号。只要求规划时，先列出计时范围与取证步骤。授权实测时，录下真实函数的微基准或带调用边界的性能追踪。画面需能核对版本、输入、预热、样本数、结果一致性、耗时和波动。
 
-> Example AC-07b. Use 2,000 cancelled orders and document OCO grouping. Compare `advanceReplay` on identical candles. Report one 60-bar call separately from 60 single-bar calls.
+> 示例 AC-07b。固定 2,000 笔已撤订单，注明 OCO 分组。用相同行情对比两个版本的 `advanceReplay`。一次推进 60 根 K 线与连续调用 60 次各推进一根应分开报告。
 
-A comparison can be complete even if the target is slower. Judge a required improvement against its stated criterion. If noise masks the direction, leave the speedup unverified. Function timing, scan counts and visible smoothness require separate evidence.
+仅要求对比时，报告实测差异即可。要求提速时，按原标准判定。无法区分波动和改善时，提速仍为未验证。函数耗时、扫描次数和用户看到的流畅度分别取证。
 
-## The final screen passes. The transition fails.
+## 最终画面通过，切换过程未通过
 
-> As a chart reader, I want to switch from **1 min** to **5 min** without losing sight of the chart.
+> 我正在看图，想从 **1 分钟** 切到 **5 分钟**，切换时也要能继续看图。
 
-| 0.95 s · Before | 1.20 s · During | 1.40 s · After |
+| 0.95 秒 · 切换前 | 1.20 秒 · 切换中 | 1.40 秒 · 切换后 |
 | --- | --- | --- |
-| ![1 min chart](examples/before.png) | ![5 min selected with an empty chart area](examples/during.png) | ![5 min chart](examples/after.png) |
+| ![1 分钟图表正常显示](examples/before.png) | ![5 分钟选项高亮，图表区域为空](examples/during.png) | ![5 分钟图表正常显示](examples/after.png) |
 
-At 1.00 s, the **5 min** control lights up. For about **0.4 seconds**, neither chart is visible. The user can see that the selection changed, but has to pause reading until the new chart appears. A test that waits for the 5 min chart can still pass.
+第 1 秒，“5 分钟”选项高亮。随后约 **0.4 秒**，旧图已经消失，新图还没出现。用户能看到选择已生效，却只能等新图出现后再继续看图。只检查 5 分钟图表最终是否出现的测试，仍然可以通过。
 
-**AC-01 and AC-03 pass. AC-02 fails.** Record the same switch on the next build and recheck continuity using the original checklist.
+**AC-01 和 AC-03 通过，AC-02 未通过。** 修复后，按同一份清单复录，重点复查图表是否持续可见。
 
-## What video adds to traditional QA
+## 与传统质量测试的对比
 
-| Method | Question it answers well | Example |
+| 测试方式 | 擅长回答的问题 | 用周期切换举例 |
 | --- | --- | --- |
-| Unit or API test | Did the logic produce the expected data? | Check the values in a 5 min candle. |
-| End-to-end assertion | Did a specified action produce a specified state? | Select 5 min and confirm the chart updates. |
-| Screenshot comparison | Does a captured state match a baseline? | Compare chart layout after loading. |
-| Manual exploratory testing | What feels wrong when a person uses the product? | Try different switching speeds and investigate surprises. |
-| **Video review** | What was visible between the action and the result? | Find the blank interval and show reviewers where to replay it. |
+| 单元测试 / API 测试 | 计算和返回的数据是否正确？ | 核对 5 分钟 K 线的开高低收。 |
+| 端到端测试（E2E） | 操作后是否达到指定状态？ | 选择 5 分钟，确认图表更新。 |
+| 截图对比（Visual Regression） | 某个时刻的画面与基准是否一致？ | 比较加载完成后的图表布局。 |
+| 人工探索式测试 | 真实操作中有哪些不符合预期的体验？ | 尝试不同切换速度，现场追查异常。 |
+| **视频审查（Video Review）** | 从操作开始到结果出现，用户看到了什么？ | 定位图表消失的时间段，让他人回放复核。 |
 
-Traditional tests can check transitions too. A targeted automated check is particularly useful for a known, repeatable regression. Video review helps when you know the experience you want, such as “keep the chart visible,” but haven't enumerated every way it might break. It can also flag unexpected movement or a duplicate dialog for follow-up.
+传统自动化测试也能检查过渡过程。对于已知、可稳定复现的问题，可以把它写成专门的回归断言。当你能说清楚“切换时图表要一直可见”，但还没有列出所有可能的异常时，视频审查尤其有用。审查时还可以记录意外的布局跳动、遮挡或弹窗重复出现，供后续确认。
 
-## Try it
+## 快速试用
 
-Use an agent that can inspect video frames. Give it [SKILL.md](SKILL.md) as instructions and attach the [sample MP4](examples/interval-switch.mp4). If your agent supports skill folders, place this repository in its skills directory under the name `visual-qa-skill`.
+选择能读取视频帧的 AI 助手，将 [SKILL.md](SKILL.md) 作为操作指令，附上[示例视频](examples/interval-switch.mp4)，然后发送下面的要求。如果助手支持 Skill 目录，也可以将仓库放到它的技能目录下，文件夹命名为 `visual-qa-skill`。
 
-> Review this change from the chart reader's perspective. I need to keep reading while switching to 5 min. Check continuity and the final interval separately. For each issue, show when it happened and how it affected the task.
+> 请从看图用户的角度审查这次改动。我想在切换到 5 分钟周期时继续看图。请分别检查图表是否持续可见、最终周期是否正确。发现问题时，标明时间段并说明对操作的影响。
 
-For a live test, provide an authorized test URL, steps and visible acceptance criteria. The agent needs browser control and a recorder such as Playwright. For a before/after review, provide two clips of the same flow with matching data and viewport.
+测试自己的产品时，提供已授权的测试地址、操作步骤和可见的验收标准。现场录制需要助手具备浏览器操作能力和 Playwright 等录屏工具。对比修复前后时，尽量保持测试数据、窗口尺寸和操作步骤一致。
 
-This repository contains instructions, examples and a local history script. The host agent supplies recording and video analysis tools. Use test data and keep credentials out of recordings.
+本仓库提供指令、示例和本地记录脚本。录屏与视频分析由运行 Skill 的助手及其工具完成。请使用测试数据，避免录入密码和个人信息。
 
-## Reading a report
+## 如何读验收结论
 
-- **FAIL** — Footage shows a requirement was violated.
-- **UNVERIFIED** — Evidence is missing, ambiguous or too sparse to decide.
-- **PASS** — All requested visual checks are supported within the reviewed footage.
+- **未通过（FAIL）** — 画面明确违反了至少一项要求。
+- **未验证（UNVERIFIED）** — 关键过程缺失、画面不清或采样不足，无法下结论。
+- **通过（PASS）** — 本次录屏为所有要求提供了充分的可见证据。
 
-The verdict applies to the recorded run. If the agent cannot match the recorded build to the target PR revision, it reports the clip findings and marks that revision UNVERIFIED. Sparse samples can miss a flash. For internal claims, record direct evidence. For example, show two distinct scheduler execution starts with the same signature and the triggering condition between them. Two network requests alone cannot identify two scheduler runs.
+结论只覆盖本次录像。若无法确认录屏对应 PR 的目标版本，助手会保留画面发现，将目标版本标为「未验证」。稀疏抽帧可能漏掉短暂闪烁。内部行为需要直接证据。比如验证调度器重新预热，应录到同一签名下两次不同的执行开始事件及中间的触发条件。仅凭两条网络请求无法判定调度器执行了两次。
 
-Play back a short trial to check that DevTools or existing diagnostics are legible. If only the page is captured, use authorized window capture or a synchronized recording linked by run ID and event. Keep tokens, payloads and private data off screen. Missing evidence leaves the ID UNVERIFIED and prevents an overall PASS.
+录制前先试录并回放，确认 DevTools 或已有诊断面板入镜且可读。只录到页面时，可在授权范围内改录整个窗口，或补充能通过同一运行标识和事件对齐的诊断录像。避开令牌、请求正文和私人数据。如果仍缺证据，保留编号并标记 UNVERIFIED。必验项有未验证且没有失败时，总结论为未验证。
 
-[MIT License](LICENSE)
+[MIT 许可证](LICENSE)
