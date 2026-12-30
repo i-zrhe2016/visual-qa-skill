@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="408" viewBox="0 0 1000 408" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">证据缺口如何处理</title>
+  <desc id="desc">按项目在本地记录缺口，试录缺失信号。证据不足时保持未验证，有直接证据后关闭缺口，复用方法。</desc>
+  <rect width="1000" height="408" rx="18" fill="#f4f7fa"/>
+  <g font-family="Arial, Helvetica, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+    <path d="M32 39V27H44 M58 27H70V39 M32 51V63H44 M58 63H70V51" fill="none" stroke="#265ad8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path fill="#265ad8" d="M46 35L61 45L46 55Z"/>
+    <text x="88" y="55" font-size="30" fill="#102539" font-weight="700" text-anchor="start">证据缺口如何处理</text>
+    <text x="968" y="52" font-size="18" fill="#506377" font-weight="600" text-anchor="end" letter-spacing="1.6">02   /   AC-04</text>
+    <rect x="32" y="91" width="936" height="60" rx="10" fill="#e6eefc" stroke="none"/>
+    <text x="53" y="129" font-size="22" fill="#265ad8" font-weight="600" text-anchor="start">示例  ·  两次重叠加载是否共用一次请求？</text>
+    <rect x="32" y="177" width="280" height="149" rx="12" fill="#ffffff" stroke="#cddae5"/>
+    <circle cx="63" cy="213" r="16" fill="#995000"/>
+    <text x="63" y="220" font-size="19" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+    <text x="92" y="221" font-size="22" fill="#995000" font-weight="700" text-anchor="start">记录缺口</text>
+    <text x="50" y="264" font-size="19" fill="#102539" font-weight="400" text-anchor="start">只录到了图表</text>
+    <text x="50" y="295" font-size="19" fill="#102539" font-weight="400" text-anchor="start">缺少请求时间线</text>
+    <path d="M312 251h35" fill="none" stroke="#506377" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(356 251) rotate(0)" d="M-10 -6L0 0L-10 6Z" fill="#506377"/>
+    <rect x="360" y="177" width="280" height="149" rx="12" fill="#ffffff" stroke="#cddae5"/>
+    <circle cx="391" cy="213" r="16" fill="#265ad8"/>
+    <text x="391" y="220" font-size="19" fill="#ffffff" font-weight="700" text-anchor="middle">2</text>
+    <text x="420" y="221" font-size="22" fill="#265ad8" font-weight="700" text-anchor="start">试录与补测</text>
+    <text x="378" y="264" font-size="19" fill="#102539" font-weight="400" text-anchor="start">录下同一键的两次加载</text>
+    <text x="378" y="295" font-size="19" fill="#102539" font-weight="400" text-anchor="start">录全 Network 时间线</text>
+    <path d="M640 251h35" fill="none" stroke="#506377" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(684 251) rotate(0)" d="M-10 -6L0 0L-10 6Z" fill="#506377"/>
+    <rect x="688" y="177" width="280" height="149" rx="12" fill="#ffffff" stroke="#cddae5"/>
+    <circle cx="719" cy="213" r="16" fill="#007660"/>
+    <text x="719" y="220" font-size="19" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
+    <text x="748" y="221" font-size="22" fill="#007660" font-weight="700" text-anchor="start">保存有效方法</text>
+    <text x="706" y="264" font-size="19" fill="#102539" font-weight="400" text-anchor="start">证据足以判定通过或失败</text>
+    <text x="706" y="295" font-size="19" fill="#102539" font-weight="400" text-anchor="start">关闭缺口，保留取证方法</text>
+    <path d="M828 327V365H737 M261 365H172V338" fill="none" stroke="#506377" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+    <path transform="translate(172 331) rotate(-90)" d="M-10 -6L0 0L-10 6Z" fill="#506377"/>
+    <text x="500" y="372" font-size="18" fill="#506377" font-weight="600" text-anchor="middle">同样的证据再次缺失时，重新打开缺口</text>
+  </g>
+</svg>

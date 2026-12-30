@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="534" viewBox="0 0 1000 534" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">Visual QA 整体架构</title>
+  <desc id="desc">从任务和变更生成验收清单。按编号核对界面和运行时录屏，输出带时间段的报告，把缺失的证据记入本地历史。</desc>
+  <rect width="1000" height="534" rx="18" fill="#102539"/>
+  <g font-family="Arial, Helvetica, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
+    <path d="M32 39V27H44 M58 27H70V39 M32 51V63H44 M58 63H70V51" fill="none" stroke="#61e5bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path fill="#61e5bf" d="M46 35L61 45L46 55Z"/>
+    <text x="88" y="55" font-size="30" fill="#ffffff" font-weight="700" text-anchor="start">Visual QA 整体架构</text>
+    <text x="968" y="52" font-size="18" fill="#b8ccdc" font-weight="600" text-anchor="end" letter-spacing="1.6">01   /   SKILL</text>
+    <text x="32" y="97" font-size="21" fill="#b8ccdc" font-weight="400" text-anchor="start">宿主 Agent 按 SKILL.md 规划验收，分析已有录屏，或在授权后录制操作。</text>
+    <g transform="translate(0 44)">
+    <text x="32" y="112" font-size="22" fill="#ffffff" font-weight="700" text-anchor="start">验收规划</text>
+    <text x="350" y="112" font-size="22" fill="#ffffff" font-weight="700" text-anchor="start">录屏审查</text>
+    <text x="702" y="112" font-size="22" fill="#ffffff" font-weight="700" text-anchor="start">验收报告</text>
+    <rect x="32" y="133" width="266" height="222" rx="14" fill="#16344c" stroke="#355069"/>
+    <text x="52" y="172" font-size="23" fill="#ffffff" font-weight="700" text-anchor="start">用户任务或 PR</text>
+    <text x="52" y="205" font-size="19" fill="#b8ccdc" font-weight="400" text-anchor="start">需求来源、版本、操作</text>
+    <path d="M53 227H276" fill="none" stroke="#43617b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M63 216V239M56 232L63 239L70 232" fill="none" stroke="#8ec2ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="52" y="275" font-size="22" fill="#8ec2ff" font-weight="700" text-anchor="start">验收清单与录制步骤</text>
+    <text x="52" y="317" font-size="20" fill="#ffffff" font-weight="600" text-anchor="start" font-family="Consolas, monospace">AC-01   AC-02   …</text>
+    <rect x="350" y="133" width="300" height="100" rx="14" fill="#16344c" stroke="#355069"/>
+    <text x="372" y="171" font-size="22" fill="#61e5bf" font-weight="700" text-anchor="start">UI · 用户界面</text>
+    <text x="372" y="207" font-size="19" fill="#ffffff" font-weight="400" text-anchor="start">操作反馈、过渡、最终状态</text>
+    <rect x="350" y="255" width="300" height="100" rx="14" fill="#16344c" stroke="#355069"/>
+    <text x="372" y="293" font-size="22" fill="#61e5bf" font-weight="700" text-anchor="start">Runtime · 运行时</text>
+    <text x="372" y="329" font-size="19" fill="#ffffff" font-weight="400" text-anchor="start">网络、存储、函数计时</text>
+    <path d="M298 244H321 M321 244V183H341 M321 244V305H341" fill="none" stroke="#61e5bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(346 183) rotate(0)" d="M-10 -6L0 0L-10 6Z" fill="#61e5bf"/>
+    <path transform="translate(346 305) rotate(0)" d="M-10 -6L0 0L-10 6Z" fill="#61e5bf"/>
+    <path d="M650 183H674V305H650 M674 244H692" fill="none" stroke="#61e5bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(698 244) rotate(0)" d="M-10 -6L0 0L-10 6Z" fill="#61e5bf"/>
+    <rect x="702" y="133" width="266" height="222" rx="14" fill="#e8f9f4" stroke="none"/>
+    <text x="723" y="172" font-size="23" fill="#102539" font-weight="700" text-anchor="start">按验收编号核对</text>
+    <text x="723" y="207" font-size="19" fill="#506377" font-weight="400" text-anchor="start">时间段、现象、影响</text>
+    <circle cx="731" cy="242" r="6" fill="#007660"/>
+    <text x="751" y="249" font-size="19" fill="#007660" font-weight="600" text-anchor="start" font-family="Consolas, monospace">PASS</text>
+    <circle cx="731" cy="278" r="6" fill="#b22c42"/>
+    <text x="751" y="285" font-size="19" fill="#b22c42" font-weight="600" text-anchor="start" font-family="Consolas, monospace">FAIL</text>
+    <circle cx="731" cy="314" r="6" fill="#995000"/>
+    <text x="751" y="321" font-size="19" fill="#995000" font-weight="600" text-anchor="start" font-family="Consolas, monospace">UNVERIFIED</text>
+    <path d="M836 356V420H785 M216 420H164V366" fill="none" stroke="#8faac1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+    <path transform="translate(164 360) rotate(-90)" d="M-10 -6L0 0L-10 6Z" fill="#8faac1"/>
+    <rect x="217" y="385" width="566" height="72" rx="12" fill="#0c1c2c" stroke="#355069"/>
+    <text x="500" y="414" font-size="20" fill="#ffffff" font-weight="600" text-anchor="middle">gaps.py + 本地 SQLite · 记录缺口与补测方法</text>
+    <text x="500" y="442" font-size="18" fill="#b8ccdc" font-weight="400" text-anchor="middle">下次规划时读取，每轮重新取证</text>
+    </g>
+  </g>
+</svg>
