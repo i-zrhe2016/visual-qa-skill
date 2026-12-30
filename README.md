@@ -34,6 +34,18 @@ One continuous recording can cover three independent checks for an interval swit
 
 [Example PR and recording plan](examples/pr-acceptance.md) → [Synthetic clip](examples/interval-switch.mp4) → [Review by ID](examples/report.md)
 
+## Use missing evidence to improve the next recording
+
+> Use $visual-qa-skill to review this clip for project `demo-chart`. Record checks that could not be verified. Use that history to plan a short trial capture next time.
+
+In the [example report](examples/report.md), AC-02 shows a blank chart and fails. AC-04 remains UNVERIFIED because the chart alone cannot show whether two overlapping loads shared a request.
+
+1. **Record the gap.** Save what was tried, the missing signal and the smallest next step. Replaying a batch is safe. Repeated blockers rise in priority by distinct review attempts.
+2. **Plan a trial capture.** For the next matching requirement, check that both load starts, matching keys and the entire Network timeline are legible. Planning alone leaves history unchanged.
+3. **Retest and reuse.** Save a demonstrated method and clip interval once the evidence supports a verdict. Even a product FAIL can close an evidence gap. Reuse the method with fresh evidence on future runs. A recurring blocker reopens the gap.
+
+Use the full repository and Python 3.9+ with standard-library SQLite. Run `python3 scripts/gaps.py demo-chart` from the repository to read the summary. History stays on the host under `~/.local/state/visual-qa/` by default. Set `XDG_STATE_HOME` to a persistent location when needed. Separate hosts do not sync automatically. When storage is unavailable, the agent includes a sanitized handoff in the report. No automatic uploads or changes to shared instructions. See the [record and retest example](references/gaps.md).
+
 ## Verify function performance
 
 Keep the original ID under **Runtime / Performance**. For a plan, specify timing boundaries and recording steps. For an authorized live test, record a microbenchmark calling the real function or an instrumented trace with call boundaries. Show revisions, inputs, warm-up, sample counts, output checks, durations and variation.
@@ -74,7 +86,7 @@ Use an agent that can inspect video frames. Give it [SKILL.md](SKILL.md) as inst
 
 For a live test, provide an authorized test URL, steps and visible acceptance criteria. The agent needs browser control and a recorder such as Playwright. For a before/after review, provide two clips of the same flow with matching data and viewport.
 
-This repository contains instructions and examples. The host agent supplies recording and video analysis tools. Use test data and keep credentials out of recordings.
+This repository contains instructions, examples and a local history script. The host agent supplies recording and video analysis tools. Use test data and keep credentials out of recordings.
 
 ## Reading a report
 

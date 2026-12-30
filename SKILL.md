@@ -1,6 +1,6 @@
 ---
 name: visual-qa-skill
-description: Generate video acceptance criteria and a recording checklist from a pull request (PR), issue or diff. Plan and review UI and runtime evidence, including function benchmarks and performance traces, on video, or record authorized flows from the user's perspective. Match each check to timestamped evidence for feedback, continuity, task completion and visual regressions. 根据 PR 生成视频验收标准和录制步骤，按编号审查用户界面与运行时录屏（含函数性能对比）并说明用户影响。
+description: Generate video acceptance criteria and a recording checklist from a pull request (PR), issue or diff. Plan and review UI and runtime evidence, including function benchmarks and performance traces, on video, or record authorized flows from the user's perspective. Match each check to timestamped evidence for feedback, continuity, task completion and visual regressions. Track unverified checks and reuse proven recording methods on retest. 根据 PR 生成视频验收标准和录制步骤，按编号审查用户界面与运行时录屏（含函数性能对比）并说明用户影响。记录无法测试的原因，补测后复用有效方法。
 ---
 
 # Visual QA Skill
@@ -10,6 +10,8 @@ Use the request and PR to decide what to check. Respond in the user's language. 
 ## 1. Plan the review before watching the footage
 
 State the user's goal in one sentence. If the user supplies an existing checklist, preserve its IDs and requirements. For a recording without a PR, use the supplied task and skip PR retrieval. If the user goal is unclear, identify the missing expectation.
+
+Before planning, consult the project’s [local evidence history](references/gaps.md) with `python3 scripts/gaps.py PROJECT` from this skill directory when available. Reuse relevant recording methods and check known blockers before the next take. Keep the original requirements and judge each run independently.
 
 ### When given a PR
 
@@ -84,3 +86,9 @@ Apply these rules in order, within the requested scope.
 1. **FAIL / 未通过** if any criterion visibly fails, even when the final screen is correct.
 2. **UNVERIFIED / 未验证** if no failure is confirmed but required evidence is missing or ambiguous.
 3. **PASS / 通过** only when the recording supports every required criterion at the necessary time resolution.
+
+## 5. Learn from checks that could not be completed
+
+After each review, including blocked attempts, follow [the gap workflow](references/gaps.md). For each UNVERIFIED part, even under a mixed FAIL, record the scope, run, ID, observation key, cause, attempt, missing evidence and smallest next step. Use `python3 scripts/gaps.py PROJECT --record` with sanitized JSON on stdin. When asked to log an existing report, import only its documented findings, then plan the next run read-only. Skip writes for plan-only tasks. If local history is unavailable, give a sanitized handoff in the report and disclose that it was not saved.
+
+On retest, close only matching gaps supported by direct timestamped PASS or FAIL evidence. Retain the working method for future plans. Report recurring blockers, the next improvement and any gaps closed separately from the verdict table. Keep history private. Never use it as acceptance evidence or automatically modify the application or shared skill.
