@@ -22,7 +22,9 @@ Before planning, consult the project’s [local evidence history](references/gap
 
 ### Set device coverage
 
-Default to **Desktop + Mobile** in one review. Keep one ID per requirement. For each UI part, plan both paths to the same outcome, allowing different controls and layouts. Honor explicit single-device scope or a documented device-only requirement. Give the reason for each exclusion. Missing footage or tools never narrow scope. Check client-specific Runtime behavior per device. Measure device-independent work such as an isolated function benchmark once as **Shared**.
+Default to **Desktop + Mobile** in one review. A device label describes the supplied evidence. “This is a desktop recording” still requires a Mobile column with UNVERIFIED for missing evidence. Only an explicit limit such as “review desktop only” or a documented device-only requirement excludes a device. State the reason. Missing footage or tools never narrow scope.
+
+Keep one ID per requirement. For each UI part, plan both paths to the same outcome, allowing different controls and layouts. Check client-specific Runtime behavior per device. Measure device-independent work such as an isolated function benchmark once as **Shared**.
 
 Use project profiles first. Otherwise plan Desktop at 1440 × 900 CSS pixels with mouse/keyboard and Mobile at 390 × 844 portrait with touch. Note the actual viewport, input and real device or emulation when known. A narrow window can demonstrate layout only. Never infer touch, device or viewport from video dimensions.
 
@@ -88,7 +90,7 @@ In each applicable cell include the clip and interval, observation, user impact 
 
 Distinguish observed facts from possible impact. Never infer how the user felt or claim the change introduced a defect without comparable before/after evidence. Include a recording reference and the shortest reproduction steps when available. Do not publish private recordings.
 
-Apply these rules in order, within the requested scope.
+Before returning a UI report, check every row for both device verdicts or an explicit scope exclusion, even when one device already failed. Apply these rules in order, within the requested scope.
 
 1. **FAIL / 未通过** if any criterion visibly fails, even when the final screen is correct.
 2. **UNVERIFIED / 未验证** if no failure is confirmed but required evidence is missing or ambiguous.
