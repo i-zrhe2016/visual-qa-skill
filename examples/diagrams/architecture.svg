@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="534" viewBox="0 0 1000 534" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
   <title id="title">Visual QA 整体架构</title>
-  <desc id="desc">从任务和变更生成验收清单。按编号核对界面和运行时录屏，输出带时间段的报告，把缺失的证据记入本地历史。</desc>
+  <desc id="desc">从任务和变更生成验收清单。按编号分别核对桌面端和移动端录屏，输出带时间段的报告，把缺失的证据记入本地历史。</desc>
   <rect width="1000" height="534" rx="18" fill="#102539"/>
   <g font-family="Arial, Helvetica, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
     <path d="M32 39V27H44 M58 27H70V39 M32 51V63H44 M58 63H70V51" fill="none" stroke="#61e5bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -20,7 +20,7 @@
     <text x="52" y="275" font-size="22" fill="#8ec2ff" font-weight="700" text-anchor="start">验收清单与录制步骤</text>
     <text x="52" y="317" font-size="20" fill="#ffffff" font-weight="600" text-anchor="start" font-family="Consolas, monospace">AC-01   AC-02   …</text>
     <rect x="350" y="133" width="300" height="100" rx="14" fill="#16344c" stroke="#355069"/>
-    <text x="372" y="171" font-size="22" fill="#61e5bf" font-weight="700" text-anchor="start">UI · 用户界面</text>
+    <text x="372" y="171" font-size="22" fill="#61e5bf" font-weight="700" text-anchor="start">UI · 桌面端与移动端</text>
     <text x="372" y="207" font-size="19" fill="#ffffff" font-weight="400" text-anchor="start">操作反馈、过渡、最终状态</text>
     <rect x="350" y="255" width="300" height="100" rx="14" fill="#16344c" stroke="#355069"/>
     <text x="372" y="293" font-size="22" fill="#61e5bf" font-weight="700" text-anchor="start">Runtime · 运行时</text>
@@ -31,7 +31,7 @@
     <path d="M650 183H674V305H650 M674 244H692" fill="none" stroke="#61e5bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <path transform="translate(698 244) rotate(0)" d="M-10 -6L0 0L-10 6Z" fill="#61e5bf"/>
     <rect x="702" y="133" width="266" height="222" rx="14" fill="#e8f9f4" stroke="none"/>
-    <text x="723" y="172" font-size="23" fill="#102539" font-weight="700" text-anchor="start">按验收编号核对</text>
+    <text x="723" y="172" font-size="23" fill="#102539" font-weight="700" text-anchor="start">按编号汇总两端结论</text>
     <text x="723" y="207" font-size="19" fill="#506377" font-weight="400" text-anchor="start">时间段、现象、影响</text>
     <circle cx="731" cy="242" r="6" fill="#007660"/>
     <text x="751" y="249" font-size="19" fill="#007660" font-weight="600" text-anchor="start" font-family="Consolas, monospace">PASS</text>

@@ -39,7 +39,16 @@ Diff 还涉及取消待处理的加载任务。PR 没有明确连续点击时的
 | AC-03 | R3 | UI | 等画面稳定后核对周期 | 图表标注为 5 分钟 | 稳定后显示其他周期 | 选项和最终图表标注同屏 |
 | AC-04 | R4 | Runtime | 对同一未缓存的键触发两次重叠加载 | 两次加载共用一次数据请求 | 两次加载各自发出相同请求 | 两次加载开始事件、请求键、发起方及完整 Network 时间线 |
 
-### One take / 一次录完三项
+### One take per device / 每端一次录完三项
+
+Use the same build and equivalent chart data. Record Desktop and Mobile separately for AC-01 through AC-03. For this example AC-04 tests each client’s requests independently.
+
+两端使用同一版本和等价的图表数据。AC-01 至 AC-03 每端各录一次。AC-04 检查各端发出的请求，每端单独取证。
+
+| Device / 设备 | Action / 操作 | Keep visible / 画面重点 |
+| --- | --- | --- |
+| Desktop · 1440 × 900 | Click 5 min / 鼠标点击 5 分钟 | Selector and chart / 周期控件与图表 |
+| Mobile · 390 × 844 | Tap the interval menu, then 5 min / 点开周期菜单，点按 5 分钟 | Touch feedback, menu dismissal and chart / 触控反馈、菜单收起过程和图表 |
 
 1. Frame the interval selector and the 1 min chart together. 让周期控件和 1 分钟图表同时入镜。
 2. Select 5 min once and keep recording the control and chart without cuts. 选择一次 5 分钟，连续录制控件和图表。

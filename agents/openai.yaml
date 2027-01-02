@@ -1,4 +1,4 @@
 interface:
   display_name: "Visual QA Skill"
-  short_description: "Turn PRs into video checklists and review recorded user flows"
-  default_prompt: "Use $visual-qa-skill to turn this PR or user task into numbered video acceptance criteria and recording steps. If a recording is supplied, review it against the same IDs with timestamps and user impact."
+  short_description: "Plan and review desktop and mobile video evidence by PR"
+  default_prompt: "Use $visual-qa-skill to plan desktop and mobile video checks for this PR or task. Review supplied recordings under the same IDs with separate timestamps, impact and verdicts for each device."

@@ -73,6 +73,14 @@ class GapHistory(unittest.TestCase):
         self.assertEqual(ui["open"][0]["scope"], "pr-42")
         self.assertEqual(len(self.cli("--key", "ui.transition")), 1)
 
+    def test_desktop_evidence_cannot_close_mobile_gap(self):
+        self.save("a", dict(GAP, key="mobile.network.overlap"))
+        self.save("b", dict(RETEST, key="desktop.network.overlap"), reject=True)
+        self.save("b", RETEST, reject=True)
+        self.assertEqual(self.cli()[0]["open"][0]["run"], "a")
+        self.save("c", dict(RETEST, key="mobile.network.overlap"))
+        self.assertEqual(self.cli()[0]["open"], [])
+
     def test_prioritize_open_then_frequent_blockers(self):
         self.save("a", GAP, dict(GAP, key="dom.ids"))
         self.save("b", GAP)
@@ -107,9 +115,13 @@ class GapHistory(unittest.TestCase):
         self.assertEqual(len(batches), 2)
         for batch in batches:
             self.cli(batch=json.loads(batch))
-        group, = self.cli()
-        self.assertEqual(group["open"], [])
-        self.assertEqual(group["last_retest"]["verdict"], "FAIL")
+        mobile, desktop = self.cli()
+        self.assertEqual(mobile["key"], "mobile.network.overlap")
+        self.assertEqual([e["ac"] for e in mobile["open"]], ["AC-04"])
+        self.assertIsNone(mobile["last_retest"])
+        self.assertEqual(desktop["key"], "desktop.network.overlap")
+        self.assertEqual(desktop["open"], [])
+        self.assertEqual(desktop["last_retest"]["verdict"], "FAIL")
 
 
 if __name__ == "__main__":

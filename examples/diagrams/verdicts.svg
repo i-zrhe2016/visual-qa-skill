@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
   <title id="title">如何汇总验收结论</title>
-  <desc id="desc">先判定各必验项。任一失败则未通过，无失败但证据不足则未验证，全部有证据通过才算通过。</desc>
+  <desc id="desc">先分别判定各必验端。任一失败则未通过，无失败但证据不足则未验证，全部有证据通过才算通过。</desc>
   <rect width="1000" height="420" rx="18" fill="#f4f7fa"/>
   <g font-family="Arial, Helvetica, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif">
     <path d="M32 39V27H44 M58 27H70V39 M32 51V63H44 M58 63H70V51" fill="none" stroke="#265ad8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -8,7 +8,7 @@
     <text x="88" y="55" font-size="30" fill="#102539" font-weight="700" text-anchor="start">如何汇总验收结论</text>
     <text x="968" y="52" font-size="18" fill="#506377" font-weight="600" text-anchor="end" letter-spacing="1.6">03   /   VERDICT</text>
     <rect x="32" y="90" width="547" height="62" rx="11" fill="#ffffff" stroke="#cddae5"/>
-    <text x="54" y="129" font-size="21" fill="#102539" font-weight="600" text-anchor="start">有必验项明确失败吗？</text>
+    <text x="54" y="129" font-size="21" fill="#102539" font-weight="600" text-anchor="start">任一必验端有明确失败的项目吗？</text>
     <path d="M579 121H702" fill="none" stroke="#506377" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <path transform="translate(710 121) rotate(0)" d="M-10 -6L0 0L-10 6Z" fill="#506377"/>
     <rect x="621" y="103" width="47" height="36" rx="5" fill="#f4f7fa" stroke="none"/>
@@ -19,7 +19,7 @@
     <rect x="715" y="90" width="253" height="62" rx="11" fill="#ffe7e9" stroke="none"/>
     <text x="841" y="129" font-size="20" fill="#b22c42" font-weight="700" text-anchor="middle">未通过 · FAIL</text>
     <rect x="32" y="188" width="547" height="62" rx="11" fill="#ffffff" stroke="#cddae5"/>
-    <text x="54" y="227" font-size="21" fill="#102539" font-weight="600" text-anchor="start">有必验项的证据缺失或不清晰吗？</text>
+    <text x="54" y="227" font-size="21" fill="#102539" font-weight="600" text-anchor="start">任一必验端有证据缺失或不清晰吗？</text>
     <path d="M579 219H702" fill="none" stroke="#506377" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <path transform="translate(710 219) rotate(0)" d="M-10 -6L0 0L-10 6Z" fill="#506377"/>
     <rect x="621" y="201" width="47" height="36" rx="5" fill="#f4f7fa" stroke="none"/>
@@ -36,7 +36,7 @@
     <rect x="715" y="286" width="253" height="62" rx="11" fill="#d9f5eb" stroke="none"/>
     <text x="841" y="325" font-size="20" fill="#007660" font-weight="700" text-anchor="middle">通过 · PASS</text>
     <text x="32" y="395" font-size="19" fill="#506377" font-weight="700" text-anchor="start">示例报告</text>
-    <text x="146" y="395" font-size="20" fill="#102539" font-weight="600" text-anchor="start">2 PASS   +   1 FAIL   +   1 UNVERIFIED</text>
+    <text x="146" y="395" font-size="20" fill="#102539" font-weight="600" text-anchor="start">0 PASS   +   1 FAIL   +   3 UNVERIFIED</text>
     <path d="M510 388H565" fill="none" stroke="#b22c42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <path transform="translate(573 388) rotate(0)" d="M-10 -6L0 0L-10 6Z" fill="#b22c42"/>
     <text x="590" y="395" font-size="20" fill="#b22c42" font-weight="700" text-anchor="start">整体未通过 · FAIL</text>
