@@ -1,6 +1,6 @@
 ---
 name: visual-qa-skill
-description: Generate video acceptance criteria from a PR, issue or diff. Review desktop and mobile user flows together by default, using supplied footage or authorized live recordings. Check UI feedback, continuity, visual regressions and runtime evidence including function benchmarks and performance traces. Report timestamped verdicts and track missing evidence for retests. 根据 PR 生成视频验收清单，默认同时审查桌面端和移动端。按编号分别核对两端录屏与运行时证据，说明用户影响并跟踪补测。
+description: Generate video acceptance criteria for normal and edge cases from a PR, issue or diff. Review desktop and mobile user flows together by default, using supplied footage or authorized live recordings. Check UI feedback, continuity, visual regressions and runtime evidence including function benchmarks and performance traces. Report timestamped verdicts and track missing evidence for retests. 根据 PR 生成常规与极端场景的视频验收标准，默认同时审查桌面端和移动端。按编号分别核对两端录屏与运行时证据，说明用户影响并跟踪补测。
 ---
 
 # Visual QA Skill
@@ -31,6 +31,10 @@ Use project profiles first. Otherwise plan Desktop at 1440 × 900 CSS pixels wit
 ### Write a recording checklist
 
 Give each independently observable requirement a stable ID (`AC-01`, `AC-02`, …). Split feedback, continuity and final state when they can fail independently. Include relevant error, recovery and regression paths when supported by the requirements. Preserve explicit thresholds and units. Do not invent new ones.
+
+For each affected action, ask what a normal run might hide. Keep the normal case and add only relevant **edge cases** under the same ID. Vary one condition at a time, e.g. sparse updates, interruption and retry, reversed response order, or an input limit. Choose inputs that make a stale or intermediate result visibly different from the expected final result.
+
+Give each case a short name, reproducible trigger, observable pass and failure conditions, and evidence that distinguishes it from a normal run. Apply the original requirement wherever it still holds. If the expected behavior needs a new product decision, put the proposed check under **Needs confirmation** and exclude it from the verdict.
 
 | ID | Source | Surface and devices | Starting state and action per device | Visible pass condition | Visible failure | What to capture or what is missing |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -67,6 +71,7 @@ Example AC-07b. Compare `advanceReplay` with 2,000 cancelled orders over 60 bars
 
 - Review a supplied recording directly. Keep timestamps relative to the original recording, even when reviewing a short segment.
 - For authorized live UI tests, use separate browser contexts and identifiable clips for each device on the same build with equivalent starting data. Run in parallel when isolated. If actions could interfere, reset between runs and record sequentially. Use actual taps and swipes on a phone or touch-enabled emulator. Finish the other path even if one fails or is blocked.
+- In authorized live tests, run the planned normal and edge cases on each applicable device. In any review, verify each trigger in the recording, using synchronized diagnostics when needed. If the condition did not occur or cannot be seen, retry when authorized. If still unproven, mark that case UNVERIFIED and specify what to capture.
 - For a live test, use an authorized test environment and an available recorder such as Playwright. Use test data and keep credentials and private details out of frame. Start recording before the action, capture visible input feedback and continue until the result settles. Finalize the recording and verify playback. Keep the original accessible to the requester.
 - For Runtime, check a short playback first. Confirm the intended panel and values are legible in the actual recording. If the recorder captures only the page, use an authorized window capture or synchronized diagnostic recording when available. Keep secrets, tokens, payloads and unrelated records out of view. Use a separate UI take if opening tools changes the viewport or timing. Do not combine separate runs as proof of one event.
 - If recording or playback is unavailable, mark the affected checks UNVERIFIED and request the shortest missing clip. Never substitute a demo, a screenshot or a successful automation run for a recording of the target.
@@ -86,7 +91,7 @@ Lead with the overall verdict, user goal and what the user could or could not do
 | ID | Surface | Action and expectation | Desktop | Mobile | Shared | ID verdict |
 | --- | --- | --- | --- | --- | --- | --- |
 
-In each applicable cell include the clip and interval, observation, user impact and verdict. Keep mixed parts distinct in the same row. Omit unused columns or mark excluded cells N/A with a reason. For missing evidence give UNVERIFIED and the shortest useful re-recording. Never invent a timestamp or transfer proof across devices. Summarize each device separately. Apply the priorities below across required parts and devices for each ID, then across IDs, counting each ID once. State UI findings separately if they differ from the overall result.
+In each applicable cell include the clip and interval, observation, user impact and verdict for each case. Keep mixed parts distinct in the same row. Omit unused columns or mark excluded cells N/A with a reason. For missing evidence give UNVERIFIED and the shortest useful re-recording. Never invent a timestamp or transfer proof across devices. Summarize each device separately. Apply the priorities below across required cases, parts and devices for each ID, then across IDs, counting each ID once. State UI findings separately if they differ from the overall result.
 
 Distinguish observed facts from possible impact. Never infer how the user felt or claim the change introduced a defect without comparable before/after evidence. Include a recording reference and the shortest reproduction steps when available. Do not publish private recordings.
 
@@ -100,4 +105,4 @@ Before returning a UI report, check every row for both device verdicts or an exp
 
 After each review, including blocked attempts, follow [the gap workflow](references/gaps.md). For each UNVERIFIED part, even under a mixed FAIL, record the scope, run, ID, observation key, cause, attempt, missing evidence and smallest next step. Use `python3 scripts/gaps.py PROJECT --record` with sanitized JSON on stdin. When asked to log an existing report, import only its documented findings, then plan the next run read-only. Skip writes for plan-only tasks. If local history is unavailable, give a sanitized handoff in the report and disclose that it was not saved.
 
-Prefix device-specific observation keys with `desktop.` or `mobile.` and keep shared keys unchanged. On retest, close only matching gaps supported by direct timestamped PASS or FAIL evidence. Retain the working method for future plans. Report recurring blockers, the next improvement and any gaps closed separately from the verdict table. Keep history private. Never use it as acceptance evidence or automatically modify the application or shared skill.
+Prefix device-specific observation keys with `desktop.` or `mobile.` and keep shared keys unchanged. Give distinct cases separate keys so a normal retest cannot close an edge-case gap. On retest, close only matching gaps supported by direct timestamped PASS or FAIL evidence. Retain the working method for future plans. Report recurring blockers, the next improvement and any gaps closed separately from the verdict table. Keep history private. Never use it as acceptance evidence or automatically modify the application or shared skill.
